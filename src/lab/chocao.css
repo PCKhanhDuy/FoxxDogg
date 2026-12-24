@@ -1,0 +1,290 @@
+.cc {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 40px) clamp(14px, 4vw, 32px) 64px;
+}
+.cc__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.cc__eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--neutral);
+}
+.cc__title {
+  margin: 0;
+  font-size: clamp(30px, 5.5vw, 50px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.cc__sub {
+  margin: 10px 0 0;
+  max-width: 600px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.cc__h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 22px;
+}
+.cc__note {
+  margin: 6px 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.tbtn:active {
+  transform: translateY(1px) scale(0.98);
+}
+.tbtn.is-on {
+  background: var(--good);
+  border-color: var(--good);
+  color: #0d1d1b;
+  box-shadow: 0 8px 24px -8px var(--good);
+}
+
+/* ===== Sân khấu lớn ===== */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  border-radius: 28px;
+  overflow: hidden;
+  padding: 36px 24px 22px;
+  background: linear-gradient(#ffd9a8 0%, #ffc28a 45%, #f3a974 70%, #b9d68a 70.2%, #9cc56e 100%);
+  isolation: isolate;
+  box-shadow: 0 40px 80px -50px #000;
+}
+.hero__sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 22%, #fff6d8 0 30px, rgb(255 246 216 / 0.35) 31px 62px, transparent 63px),
+    linear-gradient(transparent 62%, rgb(217 137 79 / 0.35) 62%, rgb(217 137 79 / 0.35) 70%, transparent 70%);
+}
+.hero__sky::after {
+  /* bụi tre + đống rơm phía xa */
+  content: '';
+  position: absolute;
+  left: 3%;
+  bottom: 30%;
+  width: 130px;
+  height: 90px;
+  background: #d9894f;
+  clip-path: polygon(0 100%, 10% 40%, 18% 70%, 26% 10%, 34% 60%, 44% 0, 52% 55%, 62% 20%, 70% 70%, 80% 35%, 90% 75%, 100% 100%);
+  opacity: 0.7;
+}
+.hero__char {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero__char svg {
+  width: 100%;
+  max-width: 320px;
+  overflow: visible;
+  display: block;
+}
+.tagline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 6px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(6px);
+  color: #2b1d1a;
+  text-align: center;
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.5);
+}
+.tagline strong {
+  font-size: 20px;
+}
+.tagline small {
+  font-size: 12.5px;
+  color: #6b5a52;
+}
+.chip {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px 3px 6px;
+  border-radius: 999px;
+}
+.tagline--good .chip {
+  color: #0f7a6e;
+  background: rgb(60 196 180 / 0.18);
+}
+.tagline--evil .chip {
+  color: #c2412b;
+  background: rgb(255 111 89 / 0.18);
+}
+
+/* ===== Màu lông ===== */
+.coats {
+  margin-top: 34px;
+}
+.coats__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+.coat {
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 10px 6px 10px;
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.coat:hover {
+  transform: translateY(-4px);
+  border-color: #3a3f55;
+}
+.coat svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.coat figcaption {
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+/* ===== Hoạt hoạ ===== */
+.cc svg :is(.mv, .blink, .wag, .tag, .ear-l, .ear-r) {
+  transform-box: fill-box;
+}
+.mv {
+  transform-origin: 50% 100%;
+  animation: bob 2.4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.012, 0.988);
+  }
+}
+.blink {
+  transform-origin: center;
+  animation: blink 4.4s infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  96.5% {
+    transform: scaleY(0.1);
+  }
+}
+.wag {
+  transform-origin: 0% 100%;
+  animation: wag 0.45s ease-in-out infinite alternate;
+}
+.wag--slow {
+  animation-duration: 1.5s;
+}
+@keyframes wag {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+.tag {
+  transform-origin: 50% 0%;
+  animation: wag 0.9s ease-in-out infinite alternate;
+}
+.ear-l {
+  transform-origin: 100% 100%;
+  animation: earL 3.2s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+.ear-r {
+  transform-origin: 0% 100%;
+  animation: earR 3.2s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes earL {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0);
+  }
+  86% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes earR {
+  0%,
+  80%,
+  100% {
+    transform: rotate(0);
+  }
+  88% {
+    transform: rotate(8deg);
+  }
+}
+
+.is-walking .mv {
+  animation: waddle 0.42s ease-in-out infinite alternate;
+}
+@keyframes waddle {
+  from {
+    transform: translateY(0) rotate(-4deg);
+  }
+  to {
+    transform: translateY(-6px) rotate(4deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .coats__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .hero {
+    padding: 28px 10px 16px;
+  }
+}

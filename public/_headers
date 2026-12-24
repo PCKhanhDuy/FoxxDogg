@@ -1,0 +1,10 @@
+# Cloudflare Pages: trang chính, service worker và manifest luôn hỏi lại máy chủ để bản mới tới ngay.
+# KHÔNG đặt "immutable" cho /assets (bài học sự cố màn hình xanh của Hẻm & Phố).
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache

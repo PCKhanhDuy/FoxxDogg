@@ -1,0 +1,355 @@
+.plab {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 40px) clamp(14px, 4vw, 32px) 64px;
+}
+
+.plab__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+.plab__eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--neutral);
+}
+.plab__title {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.plab__sub {
+  margin: 10px 0 0;
+  max-width: 620px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.tbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-weight: 600;
+  font-size: 14px;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.tbtn:hover {
+  transform: translateY(-1px);
+}
+.tbtn:active {
+  transform: translateY(1px) scale(0.98);
+}
+.tbtn.is-on {
+  background: var(--good);
+  border-color: var(--good);
+  color: #0d1d1b;
+  box-shadow: 0 8px 24px -8px var(--good);
+}
+
+.plab__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+/* ===== Thẻ cặp ===== */
+.pair {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 12px 12px 18px;
+  box-shadow: 0 30px 60px -40px #000;
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.pair:hover {
+  transform: translateY(-3px);
+  border-color: #3a3f55;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.pair__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  border-radius: 16px;
+  padding: 34px 6px 0;
+  overflow: hidden;
+}
+.pair__world {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #2b1d1a;
+  background: rgb(255 255 255 / 0.65);
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+.pair__world b {
+  opacity: 0.45;
+  margin-right: 2px;
+}
+.pair__char {
+  margin: 0;
+}
+.pair__char svg {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  margin: 0 auto;
+  overflow: visible;
+}
+.pair__vs {
+  align-self: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: #fff;
+  background: #2b1d1a;
+  border-radius: 999px;
+  padding: 7px 9px;
+  transform: rotate(-8deg);
+  box-shadow: 0 6px 14px -6px #000;
+}
+
+.pair__names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+}
+.side strong {
+  font-size: 17px;
+}
+.side small {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px 3px 6px;
+  border-radius: 999px;
+}
+.side--good .chip {
+  color: var(--good);
+  background: rgb(60 196 180 / 0.12);
+}
+.side--evil .chip {
+  color: var(--evil);
+  background: rgb(255 111 89 / 0.12);
+}
+
+.pair__hook {
+  margin: 14px 4px 10px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.pair__facts {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px;
+  display: grid;
+  gap: 7px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #cfd3e0;
+}
+.pair__facts li {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 8px;
+}
+.pair__facts svg {
+  margin-top: 3px;
+  color: var(--muted);
+}
+.pair__facts b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ===== Hoạt hoạ ===== */
+.pair__char svg :is(.mv, .blink, .wing, .wag, .spores circle, .tag, .munch, .glowspot) {
+  transform-box: fill-box;
+}
+.mv {
+  transform-origin: 50% 100%;
+  animation: bob 2.4s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.015, 0.985);
+  }
+}
+.blink {
+  transform-origin: center;
+  animation: blink 4.2s infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+.mv.hover {
+  animation: hover 1.8s ease-in-out infinite;
+}
+@keyframes hover {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.wing {
+  transform-origin: 50% 100%;
+  animation: flap 0.16s linear infinite alternate;
+}
+@keyframes flap {
+  to {
+    transform: scaleY(0.6);
+  }
+}
+.wag {
+  transform-origin: 0% 100%;
+  animation: wag 0.5s ease-in-out infinite alternate;
+}
+.wag--slow {
+  animation-duration: 1.4s;
+}
+@keyframes wag {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+.spores circle {
+  animation: spore 3s ease-in-out infinite;
+}
+.spores circle:nth-child(2) {
+  animation-delay: -1s;
+}
+.spores circle:nth-child(3) {
+  animation-delay: -2s;
+}
+@keyframes spore {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+}
+.glowspot {
+  animation: glow 1.6s ease-in-out infinite;
+}
+@keyframes glow {
+  50% {
+    opacity: 0.5;
+  }
+}
+.mv.crawl {
+  animation: crawl 1.6s ease-in-out infinite;
+}
+@keyframes crawl {
+  50% {
+    transform: scale(1.04, 0.97);
+  }
+}
+.tag {
+  transform-origin: 0% 0%;
+  animation: wag 1.2s ease-in-out infinite alternate;
+}
+.munch {
+  transform-origin: 50% 100%;
+  animation: wag 1s ease-in-out infinite alternate;
+}
+
+/* Đi */
+.is-walking .mv {
+  animation: waddle 0.5s ease-in-out infinite alternate;
+}
+@keyframes waddle {
+  from {
+    transform: translateY(0) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(5deg);
+  }
+}
+.is-walking .mv.hover {
+  animation: zip 0.7s ease-in-out infinite alternate;
+}
+@keyframes zip {
+  from {
+    transform: translate(-6px, -4px) rotate(-6deg);
+  }
+  to {
+    transform: translate(6px, -10px) rotate(6deg);
+  }
+}
+.is-walking .mv.crawl {
+  animation: inch 0.9s ease-in-out infinite;
+}
+@keyframes inch {
+  50% {
+    transform: scale(1.1, 0.92) translateX(-4px);
+  }
+}
+
+@media (max-width: 860px) {
+  .plab__grid {
+    grid-template-columns: 1fr;
+  }
+}
